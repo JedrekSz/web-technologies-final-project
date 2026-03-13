@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { BookController } from './book.controller';
+import { BookService } from './book.service';
+import { BookRepository } from './book.repository';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { BookEntity } from './entities/book.entity';
+import { AuthorEntity } from '../authors/author.entity';
+import { ClientEntity } from '../clients/client.entity';
+import { ClientRepository } from '../clients/client.repository';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([BookEntity, AuthorEntity, ClientEntity])],
+  controllers: [BookController],
+  providers: [BookRepository, BookService, ClientRepository],
+})
+export class BookModule {}
